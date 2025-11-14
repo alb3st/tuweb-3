@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List - Vue.js</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.3.4/vue.global.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <div class="container">
+            <h1>To-Do List Saya</h1>
+
+            <!-- Form Input -->
+            <!-- POIN 4: v-model untuk two-way data binding -->
+            <div>
+                <input 
+                    type="text" 
+                    v-model="newTask" 
+                    @keyup.enter="addTask"
+                    placeholder="Tambah tugas baru...">
+                <!-- POIN 4: @click untuk event handling (methods) -->
+                <button @click="addTask">Tambah</button>
+            </div>
+
+            <!-- Filter Buttons -->
+            <div class="filter-buttons">
+                <!-- POIN 4: v-bind:class untuk dynamic class binding -->
+                <button 
+                    @click="filter = 'all'" 
+                    :class="{ active: filter === 'all' }">
+                    Semua
+                </button>
+                <button 
+                    @click="filter = 'active'" 
+                    :class="{ active: filter === 'active' }">
+                    Aktif
+                </button>
+                <button 
+                    @click="filter = 'completed'" 
+                    :class="{ active: filter === 'completed' }">
+                    Selesai
+                </button>
+            </div>
+
+            <!-- Alert untuk banyak tugas-->
+            <!-- POIN 3: v-if/v-else untuk conditional rendering -->
+            <div v-if="tasks.length > 5" class="alert alert-warning">
+                ⚠️ Anda memiliki {{ tasks.length }} tugas. Jangan lupa selesaikan!
+            </div>
+            <div v-else-if="tasks.length > 0" class="alert alert-success">
+                ✅ Bagus! Anda punya {{ tasks.length }} tugas.
+            </div>
+
+            <!-- Task List -->
+            <!-- POIN 3: v-if untuk conditional rendering -->
+            <ul v-if="filteredTasks.length > 0">
+                <!-- POIN 2: v-for untuk menampilkan data, mustaches {{ }} -->
+                <!-- POIN 4: v-bind untuk class binding -->
+                <li v-for="task in filteredTasks" 
+                    :key="task.id"
+                    :class="{ completed: task.completed }">
+                    
+                    <!-- POIN 2: Mustaches untuk menampilkan data -->
+                    <span class="task-text" @click="toggleTask(task.id)">
+                        {{ task.text }}
+                    </span>
+                    
+                    <!-- POIN 3: v-show untuk conditional display -->
+                    <span v-show="task.completed" style="color: green;">✓</span>
+                    
+                    <!-- POIN 4: Methods dengan parameter -->
+                    <button class="delete-btn" @click="deleteTask(task.id)">
+                        Hapus
+                    </button>
+                </li>
+            </ul>
+            
+            <!-- Empty State -->
+            <!-- POIN 3: v-else untuk alternative rendering -->
+            <div v-else class="empty-state">
+                <p v-if="filter === 'all'">Belum ada tugas. Tambahkan tugas pertama Anda!</p>
+                <p v-else-if="filter === 'active'">Tidak ada tugas aktif.</p>
+                <p v-else>Tidak ada tugas yang selesai.</p>
+            </div>
+
+            <!-- Statistics -->
+            <!-- POIN 4: Computed properties untuk menampilkan data -->
+            <div class="stats">
+                <!-- POIN 2: v-text untuk menampilkan data -->
+                <strong>Total Tugas:</strong> <span v-text="totalTasks"></span> |
+                <strong>Aktif:</strong> <span v-text="activeTasks"></span> |
+                <strong>Selesai:</strong> <span v-text="completedTasks"></span>
+            </div>
+        </div>
+    </div>
+
+   <!-- javascript -->
+    <script src="app.js"></script>
+</body>
+</html>
